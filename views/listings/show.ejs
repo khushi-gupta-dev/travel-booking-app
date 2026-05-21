@@ -21,8 +21,6 @@
        </div>
   </div>
 
-  <br />
-
   <% if(currUser && listing.owner._id.equals(currUser._id)){%>
   <div class="btns">
     <a
@@ -39,8 +37,9 @@
 <%}%>
  
   <div class="col-8 offset-3 mb-3">
-    <hr />
+  
      <% if(currUser){%>
+        <hr />
     <h4>Leave a review</h4>
     <form action="/listings/<%=listing.id%>/reviews" method="POST" novalidate class="needs-validation">
 <label for="rating" class="form-label">Rating</label>
@@ -82,8 +81,9 @@
 
    
 
-    <p><b>All Reviews</b></p>
+<% if(listing.reviews.length > 0){%>
     <div class="row">
+          <p><b>All Reviews</b></p>
   <% for(review of listing.reviews){%>
 <div class="card col-5 ms-3 mb-3">
   <div class="card-body">
@@ -106,5 +106,29 @@
 </div>
  <% }%>
  </div>
-  </div>
-</div>
+ <%}%>
+ </div>
+
+ </div>
+
+  <% if (listing.geometry && listing.geometry.coordinates && listing.geometry.coordinates.length === 2) { %>
+    <div class="col-8 offset-3 mb-3">
+      <h4>Where you'll be</h4>
+      <div id="map"></div>
+    </div>
+
+    <script>
+  const listingData = {
+    title: <%- JSON.stringify(listing.title) %>,
+    location: <%- JSON.stringify(listing.location) %>,
+    country: <%- JSON.stringify(listing.country) %>,
+    coordinates: <%- JSON.stringify(listing.geometry.coordinates) %>
+  };
+</script>
+
+    <script src="/js/map.js"></script>
+  <% } %>
+ </div>
+
+ 
+

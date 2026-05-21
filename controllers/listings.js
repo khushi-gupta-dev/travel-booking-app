@@ -1,5 +1,33 @@
 const { request } = require("express");
 const Listing = require("../models/listing");
+
+async function geocodeLocation(location, country) {
+  const query = `${location}, ${country}`;
+
+  const response = await fetch(
+    `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=jsonv2&limit=1`,
+    {
+      headers: {
+        "User-Agent": "wanderlust-app",
+      },
+    }
+  );
+
+  const data = await response.json();
+
+  if (!data.length) {
+    return null;
+  }
+
+  return {
+    type: "Point",
+    coordinates: [parseFloat(data[0].lon), parseFloat(data[0].lat)],
+  };
+}
+
+
+
+
 module.exports.index = async (req, res) => {
     const allListings = await Listing.find({});
     res.render("listings/index.ejs", { allListings });
@@ -31,13 +59,27 @@ module.exports.showListing = async (req, res) => {
   
 
 module.exports.createListing = async (req, res, next) => {
-  let url = req.file.path;
-  let filename = req.file.filename;
-    // const { title, description, image, price,country, location } = req.body;
-    let listing = req.body.listing;
-    const newListing = new Listing(listing);
+ 
+  // const { title, description, image, price,country, location } = req.body;
+  let listing = req.body.listing;
+  const newListing = new Listing(listing);
+  
+  const geometry = await geocodeLocation(listing.location, listing.country);
+  if (!geometry) {
+    req.flash("error", "Could not find coordinates for this location.");
+    return res.redirect("/listings/new");
+  }
+
+
   newListing.owner = req.user._id;
-  newListing.image = { url, filename };
+  newListing.geometry = geometry;
+
+  if (typeof req.file !== "undefined") {
+     let url = req.file.path;
+  let filename = req.file.filename;
+    newListing.image = { url, filename };
+  }
+
     await newListing.save();
     req.flash("success", "Successfully created a new listing!");
     res.redirect("/listings");
@@ -61,8 +103,24 @@ module.exports.renderEditForm = async (req, res) => {
 
 module.exports.updateListing = async (req, res) => {
     let { id } = req.params;
-  let listing = await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+  let listing = await Listing.findById(id);
   
+
+  const geometry = await geocodeLocation(listing.location, listing.country);
+
+  
+  if (!geometry) {
+    req.flash("error", "Could not find coordinates for this updated location.");
+    return res.redirect(`/listings/${id}/edit`);
+  }
+
+  listing.geometry = geometry; 
+  listing = await Listing.findByIdAndUpdate(id, updatedData, {
+    new: true,
+    runValidators: true,
+  });
+  
+
   if (typeof req.file !== "undefined") {
     let url = req.file.path;
     let filename = req.file.filename;
