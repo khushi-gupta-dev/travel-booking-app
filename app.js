@@ -13,6 +13,7 @@ const ejsMate = require("ejs-mate");
 
 const ExpressError = require("./utils/ExpressError.js");
 const session = require("express-session");
+const {MongoStore} = require("connect-mongo");
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
@@ -48,7 +49,23 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+
+const store = MongoStore.create({
+  mongoUrl: dbUrl,
+  touchAfter: 24 * 60 * 60, // time period in seconds
+  crypto: {
+  secret: "mysupersecretcode",
+  
+  },
+}); 
+
+
+store.on("error",  ()=> {
+  console.log("Session store error" , err);
+});
+
 const sessionOptions = {
+  store,
   secret: "mysupersecretcode",
   resave: false,
   saveUninitialized: true,
@@ -58,6 +75,8 @@ cookie: {
   httpOnly: true, 
 }
 };
+
+
 
 
 // app.get("/", (req, res) => {
