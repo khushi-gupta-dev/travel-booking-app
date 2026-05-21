@@ -7,6 +7,7 @@
       method="POST"
       novalidate
       class="needs-validation"
+      enctype="multipart/form-data"
     >
       <div class="mb-3">
         <label for="title" class="form-label">Title</label>
@@ -15,7 +16,7 @@
           type="text"
           name="listing[title]"
           value="<%=listing.title%>"
-          required
+       
         />
         <div class="valid-feedback">Title looks good!</div>
         <div class="invalid-feedback">Please enter a title</div>
@@ -31,15 +32,15 @@ required
       </div>
 
       <div class="mb-3">
-        <label for="image" class="form-label">Image Link</label>
+        <label for="image" class="form-label">Upload New Image</label>
         <input
           class="form-control"
-          type="text"
+          type="file"
           name="listing[image]"
-          value="<%=listing.image%>"
-          required
+         
+       
         />
-        <div class="invalid-feedback">Please enter a valid image link</div>
+
       </div>
 
       <div class="row">
