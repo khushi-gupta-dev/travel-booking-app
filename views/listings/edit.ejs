@@ -26,10 +26,18 @@
         <label for="description" class="form-label">Description</label>
         <textarea class="form-control" type="text" name="listing[description]">
 <%=listing.description %>
-required
+
         </textarea>
         <div class="invalid-feedback">Please enter a description</div>
       </div>
+
+
+ <div class="mb-3">
+  original listing image <br>
+       <img src="<%= originalImageUrl %>" >
+      </div>
+
+
 
       <div class="mb-3">
         <label for="image" class="form-label">Upload New Image</label>
@@ -37,11 +45,8 @@ required
           class="form-control"
           type="file"
           name="listing[image]"
-         
-       
-        />
-
-      </div>
+          />
+  </div>
 
       <div class="row">
         <div class="mb-3 col-md-4">
