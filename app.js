@@ -79,9 +79,6 @@ cookie: {
 
 
 
-// app.get("/", (req, res) => {
-//   res.send("Hello World!");
-// });
 
 
 
@@ -110,15 +107,6 @@ app.use((req, res, next) => {
 });
 
 
-// app.get("/demoUser", async (req, res) => {
-//   let fakeUser = new User({
-//     email: "student@example.com",
-//     username: "khushi-gupta",
-  
-//   });
-//   let registeredUser = await User.register(fakeUser, "helloWorld");
-//   res.send(registeredUser);
-// }); 
 
 
 app.use("/listings", listingRouter);
