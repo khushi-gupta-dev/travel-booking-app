@@ -26,7 +26,7 @@ const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
 
-// const MONGO_URI = "mongodb://localhost:27017/wanderlust";
+
 
 const dbUrl = process.env.ATLASDB_URL;
 
@@ -54,7 +54,7 @@ const store = MongoStore.create({
   mongoUrl: dbUrl,
   touchAfter: 24 * 60 * 60, // time period in seconds
   crypto: {
-  secret: "mysupersecretcode",
+  secret: process.env.SECRET,
   
   },
 }); 
@@ -66,7 +66,7 @@ store.on("error",  ()=> {
 
 const sessionOptions = {
   store,
-  secret: "mysupersecretcode",
+  secret: process.env.SECRET,
   resave: false,
   saveUninitialized: true,
 cookie: {
