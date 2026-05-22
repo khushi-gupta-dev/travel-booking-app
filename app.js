@@ -60,8 +60,8 @@ const store = MongoStore.create({
 }); 
 
 
-store.on("error",  ()=> {
-  console.log("Session store error" , err);
+store.on("error", (err) => {
+  console.log("Session store error", err);
 });
 
 const sessionOptions = {
@@ -106,6 +106,10 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
+
 
 
 
@@ -123,8 +127,10 @@ app.use((err, req, res, next) => {
   res.status(statusCode).render("error.ejs", { err });
 });
 
-app.listen(8080, () => {
-  console.log("Server is running on port 8080");
+const port = process.env.PORT || 8080;
+
+app.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
 });
 
-// joi used for schema validation {schema for server side validation of listing data}
+
