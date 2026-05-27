@@ -75,7 +75,7 @@ const sampleListings = [
     country: "Mexico",
   },
   {
-    title: "Rustic Cabin by the Lake",
+    title: "Indulge in luxury living with panoramic city views from this stunning penthouse apartment",
     description:
       "Spend your days fishing and kayaking on the serene lake. This cozy cabin is perfect for outdoor enthusiasts.",
     image: {

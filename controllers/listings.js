@@ -115,7 +115,7 @@ module.exports.updateListing = async (req, res) => {
   }
 
   listing.geometry = geometry; 
-  listing = await Listing.findByIdAndUpdate(id, updatedData, {
+  listing = await Listing.findByIdAndUpdate(id, listing, {
     new: true,
     runValidators: true,
   });
