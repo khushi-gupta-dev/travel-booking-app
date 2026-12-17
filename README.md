@@ -206,4 +206,4 @@ Deleting a listing also removes its associated reviews through a Mongoose `post(
 
 ## Tests
 
-No automated test suite is configured. The `npm test` script currently reports that no test is specified.
+No automated test suite is configured.
